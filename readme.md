@@ -9,6 +9,12 @@ académico de la Tecnicatura en Desarrollo de Software.
 El sistema cuenta con un backend, una aplicación web y
 una aplicación móvil que comparten una misma base de datos.
 
+## Estructura del proyecto
+
+- backend: servidor, API REST y acceso a MongoDB.
+- frontend: aplicación web.
+- mobile: aplicación móvil.
+
 ## Tecnologías utilizadas
 
 ### Backend
@@ -91,7 +97,8 @@ cd mi-primer-repositorio
 Desde la raíz del repositorio:
 
 ```bash
-npm install
+cd backend
+npm ci
 npm run seed
 npm run dev
 ```
@@ -99,7 +106,13 @@ npm run dev
 El comando seed crea usuarios y productos de demostración
 sin eliminar ni duplicar los registros existentes.
 
-La configuración de MongoDB se encuentra en config.js.
+La configuración de MongoDB se encuentra en:
+
+backend/config.js
+
+Base de datos utilizada:
+
+mongodb://localhost:27017/primeraBDD
 
 El backend estará disponible en:
 
@@ -111,7 +124,7 @@ Abrir una nueva terminal desde la raíz del repositorio:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -125,7 +138,7 @@ Abrir una nueva terminal desde la raíz del repositorio:
 
 ```bash
 cd mobile
-npm install
+npm ci
 npx expo start
 ```
 
