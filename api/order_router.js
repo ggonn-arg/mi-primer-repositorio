@@ -8,7 +8,7 @@ export function configureOrderRouter(router) {
     router.post('/orders', checkRoleMiddleware(['cliente', 'empleado']), async (req, res, next) => {
         try {
             const orderData = req.body;
-            const newOrder = await orderService.createOrder(orderData, req.user);
+            const newOrder = await orderService.createOrder(orderData, req.session);
             res.json(newOrder);
         } catch (error) {
             next(error);

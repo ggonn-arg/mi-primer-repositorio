@@ -1,0 +1,695 @@
+
+/* Pantalla de inicio de sesión */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3e2723, #795548);
+    padding: 20px;
+}
+
+.login-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo {
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #3e2723;
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #795548;
+    margin-bottom: 30px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-card label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #3e2723;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7b899;
+    border-radius: 8px;
+    outline: none;
+    background-color: #faf7f2;
+    color: #3e2723;
+    transition: border-color 0.2s;
+}
+
+.login-card input:focus {
+    border-color: #795548;
+}
+
+.login-card button {
+    margin-top: 12px;
+    padding: 14px;
+    background-color: #3e2723;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.login-card button:hover {
+    background-color: #795548;
+}
+
+.login-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Estructura principal */
+
+.main-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado */
+
+.header {
+    background-color: #3e2723;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo h2 {
+    font-size: 24px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-role {
+    background-color: #795548;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+/* Distribución del contenido */
+
+.layout-body {
+    display: flex;
+    flex: 1;
+}
+
+/* Menú lateral */
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: #795548;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #d7b899;
+    margin-bottom: 25px;
+    padding-left: 12px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    padding: 14px 12px;
+    border-radius: 8px;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+.menu a:hover {
+    background-color: #6d4c41;
+}
+
+.menu a.active {
+    background-color: #3e2723;
+    font-weight: bold;
+}
+
+/* Cerrar sesión */
+
+.logout-button {
+    margin-top: auto;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3e2723;
+    color: white;
+    text-align: left;
+}
+
+.logout-button:hover {
+    background-color: #4e342e;
+}
+
+/* Contenido principal */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background-color: #f5efe6;
+}
+
+.main-content h1 {
+    margin-bottom: 15px;
+}
+
+.main-content h2 {
+    margin-bottom: 10px;
+}
+
+.main-content p {
+    color: #795548;
+}
+
+/* Encabezado de las páginas */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Tablas */
+
+.table-container {
+    background-color: white;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead {
+    background-color: #3e2723;
+    color: white;
+}
+
+.data-table th,
+.data-table td {
+    padding: 16px;
+}
+
+.data-table td {
+    border-bottom: 1px solid #eee4d9;
+}
+
+.data-table tbody tr:hover {
+    background-color: #faf7f2;
+}
+
+/* Identificación de roles */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.role-badge.admin {
+    background-color: #e8d5c4;
+    color: #3e2723;
+}
+
+.role-badge.empleado {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.role-badge.cliente {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Formularios */
+
+.user-form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.user-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #3e2723;
+}
+
+.user-form input,
+.user-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7b899;
+    border-radius: 8px;
+    background-color: #faf7f2;
+    color: #3e2723;
+    outline: none;
+}
+
+.user-form input:focus,
+.user-form select:focus {
+    border-color: #795548;
+}
+
+/* Botones reutilizables */
+
+.btn-primary {
+    display: inline-block;
+    background-color: #3e2723;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #795548;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: #eee4d9;
+    color: #3e2723;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background-color: #d7b899;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+/* Botón de edición */
+
+.btn-edit {
+    display: inline-block;
+    background-color: #eee4d9;
+    color: #3e2723;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-edit:hover {
+    background-color: #d7b899;
+}
+
+.user-form input:disabled {
+    background-color: #e9e9e9;
+    cursor: not-allowed;
+}
+
+/* Acciones de las tablas */
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Botón eliminar */
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #fecaca;
+}
+
+/* Categorías de productos */
+
+.category-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.category-badge.bebida {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.category-badge.comida {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.category-badge.postre {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+}
+
+/* Disponibilidad de productos */
+
+.status-available {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-unavailable {
+    display: inline-block;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+/* Disponibilidad en el formulario */
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.user-form .checkbox-field input {
+    width: 18px;
+    height: 18px;
+    accent-color: #795548;
+    cursor: pointer;
+}
+
+/* Estados de los pedidos */
+
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.order-status.pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.order-status.en_preparacion {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.order-status.listo {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.order-status.entregado {
+    background-color: #e8d5c4;
+    color: #3e2723;
+}
+
+.order-status.pagado {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.order-status.cancelado {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+/* Formulario de pedidos */
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background-color: #faf7f2;
+    border: 1px solid #eee4d9;
+    border-radius: 8px;
+}
+
+.order-item p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.order-total {
+    background-color: #eee4d9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: right;
+    margin-top: 15px;
+    color: #3e2723;
+}
+/* Selector de estado del pedido */
+
+.status-select {
+    padding: 8px 12px;
+    border: 1px solid #d7b899;
+    border-radius: 6px;
+    background-color: #faf7f2;
+    color: #3e2723;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.status-select:focus {
+    border-color: #795548;
+}
+.orders-page .btn-delete {
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+}
+
+/* Gestión de mesas */
+
+.mesa-result {
+    margin-top: 30px;
+}
+
+.mesa-result > h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #3e2723;
+}
+
+.mesa-total {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #3e2723;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mesa-total h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.mesa-total h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.tables-page .user-form {
+    max-width: 400px;
+}
+/* Cobro de mesas */
+
+.payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-payment {
+    background-color: #166534;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-payment:hover {
+    background-color: #14532d;
+}
+
+.btn-payment:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Pantalla de inicio */
+
+.welcome-banner {
+    background: linear-gradient(135deg, #3e2723, #795548);
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+.welcome-banner h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    color: #e8d5c4;
+    font-size: 17px;
+}
+
+.home-subtitle {
+    margin-bottom: 20px;
+    color: #3e2723;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    display: block;
+    background-color: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #eee4d9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-color: #d7b899;
+}
+
+.dashboard-icon {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card h2 {
+    font-size: 21px;
+    color: #3e2723;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #795548;
+}
+
+.home-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid #d7b899;
+}
+
+.home-footer p {
+    font-size: 13px;
+    color: #795548;
+}

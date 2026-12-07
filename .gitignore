@@ -1,2 +1,22 @@
-/node_modules
+# Dependencias
+node_modules/
+
+# Configuración privada
 /config.js
+.env
+.env.*
+!.env.example
+
+# Expo
+.expo/
+
+# Archivos de compilación
+dist/
+build/
+
+# Archivos temporales
+*.log
+
+# Herramientas de desarrollo
+.claude/
+/mobile/AGENTS.md
