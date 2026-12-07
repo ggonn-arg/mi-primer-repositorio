@@ -1,5 +1,20 @@
 
-const API_URL = 'http://192.168.1.37:3000/api';
+import Constants from 'expo-constants';
+
+function getApiUrl() {
+
+    const hostUri = Constants.expoConfig?.hostUri;
+
+    if (hostUri) {
+        const ip = hostUri.split(':')[0];
+
+        return `http://${ip}:3000/api`;
+    }
+
+    return 'http://192.168.1.37:3000/api';
+}
+
+const API_URL = getApiUrl();
 
 export async function request(
     endpoint,

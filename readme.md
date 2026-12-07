@@ -33,6 +33,7 @@ una aplicación móvil que comparten una misma base de datos.
 
 - React Native
 - Expo
+- Expo Constants
 - JavaScript
 
 ## Funcionalidades
@@ -68,57 +69,45 @@ El backend procesa las solicitudes, verifica la
 autenticación y los permisos de los usuarios y
 administra la información almacenada en MongoDB.
 
-## Instalación y ejecución
-
-### Requisitos
+## Requisitos
 
 - Node.js y npm.
-- MongoDB.
+- MongoDB Server instalado y ejecutándose.
 - Git.
-- Expo Go para probar la aplicación móvil.
+- Expo Go compatible con la versión de Expo del proyecto.
+- Computadora y celular conectados a la misma red local.
 
-### Clonar el repositorio
+## Instalación y ejecución
+
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/ggonn-arg/mi-primer-repositorio.git
 cd mi-primer-repositorio
 ```
 
-### Backend
+### 2. Backend
 
-Instalar las dependencias:
+Desde la raíz del repositorio:
 
 ```bash
 npm install
-```
-
-Crear un archivo config.js en la raíz del proyecto:
-
-```javascript
-export default {
-    port: 3000,
-    dbConnection: "mongodb://127.0.0.1:27017/cafeteria"
-};
-```
-
-La dirección de MongoDB es un ejemplo de configuración local.
-
-Iniciar MongoDB y ejecutar:
-
-```bash
+npm run seed
 npm run dev
 ```
+
+El comando seed crea usuarios y productos de demostración
+sin eliminar ni duplicar los registros existentes.
+
+La configuración de MongoDB se encuentra en config.js.
 
 El backend estará disponible en:
 
 http://localhost:3000
 
-La base de datos debe contar con usuarios registrados
-para poder iniciar sesión.
+### 3. Frontend web
 
-### Frontend web
-
-Abrir una nueva terminal y ejecutar:
+Abrir una nueva terminal desde la raíz del repositorio:
 
 ```bash
 cd frontend
@@ -130,32 +119,50 @@ Acceder desde el navegador:
 
 http://localhost:5173
 
-### Aplicación móvil
+### 4. Aplicación móvil
 
-Abrir una nueva terminal y ejecutar:
+Abrir una nueva terminal desde la raíz del repositorio:
 
 ```bash
 cd mobile
 npm install
-```
-
-Modificar la dirección IP del backend en:
-
-mobile/src/services/api.js
-
-Utilizar la dirección IPv4 local de la computadora
-donde se ejecuta el backend.
-
-Iniciar Expo:
-
-```bash
 npx expo start
 ```
 
-Escanear el código QR utilizando Expo Go.
+Abrir Expo Go en el celular y escanear el código QR.
 
-El celular y la computadora deben estar conectados
+La aplicación utiliza Expo Constants para detectar
+automáticamente la dirección IP del servidor de Expo
+cuando se ejecuta en modo LAN.
+
+Si la conexión automática falla, revisar la dirección
+del backend en mobile/src/services/api.js.
+
+La computadora y el celular deben estar conectados
 a la misma red local.
+
+## Usuarios de demostración
+
+Al ejecutar npm run seed en una base de datos vacía,
+se crean las siguientes cuentas:
+
+| Usuario | Contraseña | Rol |
+|---------|------------|-----|
+| admin | 12345 | Administrador |
+| mozo1 | 12345 | Empleado |
+| cliente1 | 12345 | Cliente |
+
+Los usuarios existentes conservan sus contraseñas.
+
+Estas credenciales son exclusivamente para pruebas
+académicas en un entorno local.
+
+## Productos de demostración
+
+- Café Doble.
+- Café con leche.
+- Tostado.
+- Medialuna.
 
 ## Seguridad
 
@@ -165,8 +172,8 @@ según el rol de cada usuario.
 
 Las contraseñas se almacenan mediante hashing con bcrypt.
 
-Los archivos de configuración privada y las
-dependencias están excluidos mediante .gitignore.
+Las dependencias, archivos temporales y archivos de
+entorno privados están excluidos mediante .gitignore.
 
 ## Autor
 
